@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLOORWORK — Global Hip Hop &amp; Street Dance Camps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #151519;
+      --surface-2: #1c1c22;
+      --border: #27272f;
+      --border-strong: #3a3a46;
+      --ink: #f3f2ee;
+      --muted: #9898a3;
+      --accent: #ff5a1f;
+      --accent-dim: rgba(255, 90, 31, 0.14);
+      --accent-ink: #0d0d0f;
+      --ok: #36d399;
+      --radius: 10px;
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 13, 15, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .brand-mark span { color: var(--accent); }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .saved-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .saved-toggle:hover { border-color: var(--ink); }
+    .saved-toggle.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Explore Header + Region Strip */
+    .explore-head {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+    @media (max-width: 860px) {
+      .explore-head { grid-template-columns: 1fr; }
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 0.98rem;
+    }
+
+    /* Region Cluster Bar */
+    .region-bars {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .region-bars-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .region-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 28px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+      font-size: 0.82rem;
+      width: 100%;
+      text-align: left;
+    }
+    .region-row:hover .region-name { color: var(--accent); }
+    .region-row.active .region-name { color: var(--accent); font-weight: 700; }
+    .region-name { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink); }
+    .bar-track {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .region-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 280px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      min-height: 44px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .select-format {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      min-height: 44px;
+      outline: none;
+    }
+    .select-format:focus { border-color: var(--accent); }
+    .clear-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 8px 12px;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+    }
+    .clear-btn:hover { color: var(--ink); border-color: var(--border); }
+
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chips-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 6px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      min-height: 34px;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--ink); }
+    .chip.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Results Meta */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 56px;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-loc {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .save-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      min-height: 32px;
+    }
+    .save-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .save-btn.saved {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .card-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .inspect-btn {
+      color: var(--ink);
+      font-weight: 500;
+      padding: 6px 0;
+      min-height: 34px;
+    }
+    .inspect-btn:hover { color: var(--accent); }
+
+    /* Empty state */
+    .empty {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Modal Inspector */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      max-width: 580px;
+      width: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-close {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      min-height: 36px;
+    }
+    .modal-close:hover { border-color: var(--ink); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .meta-item label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .meta-item span { font-size: 0.88rem; font-weight: 500; }
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 11px 16px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .modal-link:hover { filter: brightness(1.08); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="brand-mark">FLOOR<span>WORK</span></div>
+        <div class="brand-sub">Global Hip Hop &amp; Street Dance Camps</div>
+      </div>
+      <div class="topbar-actions">
+        <button id="savedFilterBtn" class="saved-toggle" type="button">
+          Saved (<span id="savedCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="explore-head">
+      <div>
+        <h1>Train with the world's street &amp; hip hop dance camps.</h1>
+        <p class="lead">
+          A curated directory of international hip hop, choreography, house, popping, locking, and breaking camps—filter by region, style, or format.
+        </p>
+      </div>
+      <div class="region-bars" id="regionBars">
+        <div class="region-bars-title">
+          <span>Camps by Region</span>
+          <span>Click to filter</span>
+        </div>
+        <div id="regionBarList"></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search camp, city, country, or style (e.g. Krakow, House, UDC)..." aria-label="Search dance camps" />
+        <select id="formatSelect" class="select-format" aria-label="Filter by format">
+          <option value="all">All formats</option>
+          <option value="Choreo Intensive">Choreo Intensive</option>
+          <option value="Residential Camp">Residential Camp</option>
+          <option value="Battles & Jams">Battles &amp; Jams</option>
+        </select>
+        <button id="clearBtn" class="clear-btn" type="button">Reset</button>
+      </div>
+      <div class="chips-group" id="styleChips">
+        <span class="chips-label">Style:</span>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <span id="resultsCount">Showing 0 camps</span>
+      <span id="activeFilterLabel">Region: All</span>
+    </div>
+
+    <section class="grid" id="campGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="wrap">
+    <span>FLOORWORK — Hip Hop &amp; Street Dance Camp Directory</span>
+    <span>Dates vary by edition; verify on each camp's official site before booking.</span>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="card-loc" id="modalLoc"></div>
+          <h2 class="card-title" id="modalTitle" style="font-size:1.5rem;margin-top:4px;"></h2>
+        </div>
+        <button class="modal-close" id="modalClose" type="button">Close</button>
+      </div>
+      <p id="modalDesc" style="margin:0;color:var(--muted);"></p>
+      <div class="meta-grid">
+        <div class="meta-item"><label>Season</label><span id="modalSeason"></span></div>
+        <div class="meta-item"><label>Duration</label><span id="modalDuration"></span></div>
+        <div class="meta-item"><label>Format</label><span id="modalFormat"></span></div>
+        <div class="meta-item"><label>Region</label><span id="modalRegion"></span></div>
+      </div>
+      <div>
+        <div class="chips-label" style="margin-bottom:8px;">Styles covered</div>
+        <div class="card-tags" id="modalTags"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <a id="modalLink" class="modal-link" href="#" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        <button id="modalSaveBtn" class="save-btn" type="button" style="min-height:44px;padding:0 14px;"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAMPS = [
+      {
+        id: "udc",
+        name: "Urban Dance Camp (UDC)",
+        city: "Lörrach",
+        country: "Germany",
+        region: "Europe",
+        season: "Jul – Aug",
+        duration: "3–6 weeks",
+        format: "Choreo Intensive",
+        styles: ["Hip Hop", "Choreography", "Street", "Popping"],
+        summary: "One of the longest-running international summer intensives for choreography and street styles, drawing dancers from 33+ countries.",
+        url: "https://www.urbandance.camp/"
+      },
+      {
+        id: "fairplay",
+        name: "Fair Play Dance Camp",
+        city: "Kraków",
+        country: "Poland",
+        region: "Europe",
+        season: "Jul / Aug",
+        duration: "7–10 days",
+        format: "Residential Camp",
+        styles: ["Hip Hop", "House", "Afro", "Dancehall", "Commercial"],
+        summary: "Europe's largest campus-based educational dance festival at AWF Kraków—workshops, lectures, night jams, and housing all in one spot.",
+        url: "https://www.fairplaydancecamp.com/"
+      },
+      {
+        id: "sdk",
+        name: "SDK Europe (Street Dance Kemp)",
+        city: "Jedovnice",
+        country: "Czech Republic",
+        region: "Europe",
+        season: "July",
+        duration: "3–7 days",
+        format: "Battles & Jams",
+        styles: ["Hip Hop", "House", "Locking", "Krump", "Breaking", "Afro"],
+        summary: "Legendary outdoor street dance kemp built around mentoring challenges, crew & 1v1 world battles, live music, and late-night sessions.",
+        url: "https://www.sdkeurope.com/"
+      },
+      {
+        id: "sdf",
+        name: "Summer Dance Forever",
+        city: "Amsterdam",
+        country: "Netherlands",
+        region: "Europe",
+        season: "August (+ Feb Weekender)",
+        duration: "7 days",
+        format: "Battles & Jams",
+        styles: ["Hip Hop", "House", "Locking", "Popping"],
+        summary: "Iconic Amsterdam hip hop festival combining next-level 1v1 battles at Paradiso, club nights, theatre shows, and workshops.",
+        url: "https://www.summerdanceforever.com/"
+      },
+      {
+        id: "hdi",
+        name: "HDI Dance Camp",
+        city: "Manchester / London",
+        country: "United Kingdom",
+        region: "Europe",
+        season: "Summer & Seasonal",
+        duration: "4–7 days",
+        format: "Residential Camp",
+        styles: ["Hip Hop", "Choreography", "Commercial"],
+        summary: "The UK's residential hip hop training camp focused on close-knit choreographer mentorship, confidence, and stage performance. Also hosts editions in Australia & Israel.",
+        url: "https://hdidancecamp.com/"
+      },
+      {
+        id: "justedebout",
+        name: "Juste Debout",
+        city: "Paris",
+        country: "France",
+        region: "Europe",
+        season: "Spring + Year-round School",
+        duration: "Weekend / Intensive",
+        format: "Battles & Jams",
+        styles: ["Hip Hop", "House", "Popping", "Locking"],
+        summary: "Global benchmark for standing street dance battles (Hip Hop, House, Popping, Locking) paired with Paris training programs.",
+        url: "https://www.juste-debout.com/"
+      },
+      {
+        id: "different-styles",
+        name: "Different Styles Summer Camp",
+        city: "Ranum",
+        country: "Denmark",
+        region: "Europe",
+        season: "Jul – Aug",
+        duration: "9 days",
+        format: "Residential Camp",
+        styles: ["Hip Hop", "Street", "Choreography"],
+        summary: "Scandinavian residential summer camp in northern Denmark bringing international street and choreo teachers together.",
+        url: "https://dance-radar.eu/camps"
+      },
+      {
+        id: "monsters",
+        name: "Monsters Dance",
+        city: "Multiple US Cities",
+        country: "USA",
+        region: "North America",
+        season: "Year-round + Summer Finale",
+        duration: "3–5 days",
+        format: "Choreo Intensive",
+        styles: ["Hip Hop", "Choreography", "Commercial", "Breaking"],
+        summary: "Major North American touring hip hop convention and summer showcase connecting studio dancers with industry choreographers.",
+        url: "https://www.monstersdance.com/"
+      },
+      {
+        id: "ml",
+        name: "Movement Lifestyle (mL)",
+        city: "Los Angeles",
+        country: "USA",
+        region: "North America",
+        season: "Year-round / Summer",
+        duration: "Intensives",
+        format: "Choreo Intensive",
+        styles: ["Hip Hop", "Choreography", "Street"],
+        summary: "North Hollywood training hub known globally for LA-style hip hop choreography, guest intensives, and high-level filmed classes.",
+        url: "https://www.themovementlifestyle.com/"
+      },
+      {
+        id: "streetstylelab",
+        name: "Street Style Lab",
+        city: "New York City",
+        country: "USA",
+        region: "North America",
+        season: "Summer",
+        duration: "1–2 weeks",
+        format: "Choreo Intensive",
+        styles: ["Hip Hop", "House", "Popping", "Locking", "Breaking"],
+        summary: "NYC cultural-exchange intensive rooted in the origins, history, and freestyle foundations of East Coast street dance.",
+        url: "https://rennieharrisamericanstreetdancearchive.org/street-dance-global/"
+      },
+      {
+        id: "asiadancecamp",
+        name: "Asia Dance Camp",
+        city: "Tokyo / Osaka",
+        country: "Japan",
+        region: "Asia",
+        season: "Summer",
+        duration: "Multi-day",
+        format: "Choreo Intensive",
+        styles: ["Hip Hop", "Choreography", "Popping", "Locking"],
+        summary: "Asia-Pacific street dance camp connecting Japanese and international guest choreographers through intensive workshops.",
+        url: "https://www.summerdanceforever.com/info/what-we-do"
+      },
+      {
+        id: "hdi-au",
+        name: "HDI Dance Camp Australia",
+        city: "Sydney / Melbourne",
+        country: "Australia",
+        region: "Oceania",
+        season: "Seasonal",
+        duration: "4–5 days",
+        format: "Residential Camp",
+        styles: ["Hip Hop", "Choreography", "Commercial"],
+        summary: "Australian edition of HDI bringing international hip hop choreographers together for multi-day residential training.",
+        url: "https://hdidancecamp.com/"
+      }
+    ];
+
+    const ALL_STYLES = ["All", "Hip Hop", "Choreography", "House", "Popping", "Locking", "Breaking", "Krump", "Afro", "Commercial"];
+    const REGIONS = ["Europe", "North America", "Asia", "Oceania"];
+
+    const state = {
+      query: "",
+      region: "All",
+      style: "All",
+      format: "all",
+      onlySaved: false,
+      saved: new Set(JSON.parse(localStorage.getItem("floorwork_saved") || "[]"))
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function persistSaved() {
+      localStorage.setItem("floorwork_saved", JSON.stringify([...state.saved]));
+      $("savedCount").textContent = state.saved.size;
+    }
+
+    function toggleSave(id) {
+      if (state.saved.has(id)) state.saved.delete(id);
+      else state.saved.add(id);
+      persistSaved();
+      render();
+    }
+
+    function renderRegionBars() {
+      const counts = REGIONS.map((r) => ({
+        name: r,
+        count: CAMPS.filter((c) => c.region === r).length
+      }));
+      const max = Math.max(...counts.map((c) => c.count), 1);
+
+      $("regionBarList").innerHTML = counts.map((r) => `
+        <button type="button" class="region-row ${state.region === r.name ? "active" : ""}" data-region="${r.name}">
+          <span class="region-name">${r.name}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${(r.count / max) * 100}%"></span></span>
+          <span class="region-count">${r.count}</span>
+        </button>
+      `).join("");
+
+      $("regionBarList").querySelectorAll(".region-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const r = btn.dataset.region;
+          state.region = state.region === r ? "All" : r;
+          render();
+        });
+      });
+    }
+
+    function renderStyleChips() {
+      const container = $("styleChips");
+      container.innerHTML = `<span class="chips-label">Style:</span>` + ALL_STYLES.map((s) => `
+        <button type="button" class="chip ${state.style === s ? "active" : ""}" data-style="${s}">${s}</button>
+      `).join("");
+
+      container.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.style = btn.dataset.style;
+          render();
+        });
+      });
+    }
+
+    function getFiltered() {
+      const q = state.query.trim().toLowerCase();
+      return CAMPS.filter((c) => {
+        if (state.onlySaved && !state.saved.has(c.id)) return false;
+        if (state.region !== "All" && c.region !== state.region) return false;
+        if (state.format !== "all" && c.format !== state.format) return false;
+        if (state.style !== "All" && !c.styles.includes(state.style)) return false;
+        if (q) {
+          const hay = `${c.name} ${c.city} ${c.country} ${c.region} ${c.styles.join(" ")} ${c.summary}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function openModal(camp) {
+      $("modalLoc").textContent = `${camp.city}, ${camp.country}`;
+      $("modalTitle").textContent = camp.name;
+      $("modalDesc").textContent = camp.summary;
+      $("modalSeason").textContent = camp.season;
+      $("modalDuration").textContent = camp.duration;
+      $("modalFormat").textContent = camp.format;
+      $("modalRegion").textContent = camp.region;
+      $("modalTags").innerHTML = camp.styles.map((s) => `<span class="tag">${s}</span>`).join("");
+      $("modalLink").href = camp.url;
+
+      const updateModalSave = () => {
+        const isSaved = state.saved.has(camp.id);
+        $("modalSaveBtn").textContent = isSaved ? "Saved ✓" : "Save camp";
+        $("modalSaveBtn").className = `save-btn ${isSaved ? "saved" : ""}`;
+      };
+      updateModalSave();
+      $("modalSaveBtn").onclick = () => {
+        toggleSave(camp.id);
+        updateModalSave();
+      };
+
+      $("modalBackdrop").classList.add("open");
+    }
+
+    function render() {
+      renderRegionBars();
+      renderStyleChips();
+
+      const items = getFiltered();
+      $("resultsCount").textContent = `Showing ${items.length} of ${CAMPS.length} camps`;
+      $("activeFilterLabel").textContent = `Region: ${state.region}${state.onlySaved ? " · Saved only" : ""}`;
+      $("savedFilterBtn").classList.toggle("active", state.onlySaved);
+      $("savedCount").textContent = state.saved.size;
+
+      const grid = $("campGrid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty">No camps match those filters. Try clearing your search or switching regions.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((c) => {
+        const isSaved = state.saved.has(c.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-loc">${c.city}, ${c.country}</div>
+              <button type="button" class="save-btn ${isSaved ? "saved" : ""}" data-save="${c.id}">
+                ${isSaved ? "Saved ✓" : "Save"}
+              </button>
+            </div>
+            <h2 class="card-title">${c.name}</h2>
+            <p class="card-desc">${c.summary}</p>
+            <div class="card-tags">
+              ${c.styles.map((s) => `<span class="tag">${s}</span>`).join("")}
+            </div>
+            <div class="card-foot">
+              <span>${c.season} · ${c.duration}</span>
+              <button type="button" class="inspect-btn" data-open="${c.id}">Details →</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-save]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleSave(btn.dataset.save));
+      });
+      grid.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const camp = CAMPS.find((c) => c.id === btn.dataset.open);
+          if (camp) openModal(camp);
+        });
+      });
+    }
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+    $("formatSelect").addEventListener("change", (e) => {
+      state.format = e.target.value;
+      render();
+    });
+    $("savedFilterBtn").addEventListener("click", () => {
+      state.onlySaved = !state.onlySaved;
+      render();
+    });
+    $("clearBtn").addEventListener("click", () => {
+      state.query = "";
+      state.region = "All";
+      state.style = "All";
+      state.format = "all";
+      state.onlySaved = false;
+      $("searchInput").value = "";
+      $("formatSelect").value = "all";
+      render();
+    });
+    $("modalClose").addEventListener("click", () => $("modalBackdrop").classList.remove("open"));
+    $("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("modalBackdrop")) $("modalBackdrop").classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") $("modalBackdrop").classList.remove("open");
+    });
+
+    persistSaved();
+    render();
+  </script>
+</body>
+</html>
