@@ -544,7 +544,8 @@
         <div class="card-tags" id="modalTags"></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <a id="modalLink" class="modal-link" href="#" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+        <a id="modalIgLink" class="modal-link" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a id="modalLink" class="save-btn" href="#" target="_blank" rel="noopener noreferrer" style="min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;">Website ↗</a>
         <button id="modalSaveBtn" class="save-btn" type="button" style="min-height:44px;padding:0 14px;"></button>
       </div>
     </div>
@@ -553,30 +554,19 @@
   <script>
     const CAMPS = [
       {
-        id: "udc",
-        name: "Urban Dance Camp (UDC)",
-        city: "Lörrach",
-        country: "Germany",
-        region: "Europe",
-        season: "Jul – Aug",
-        duration: "3–6 weeks",
-        format: "Choreo Intensive",
-        styles: ["Hip Hop", "Choreography", "Street", "Popping"],
-        summary: "One of the longest-running international summer intensives for choreography and street styles, drawing dancers from 33+ countries.",
-        url: "https://www.urbandance.camp/"
-      },
-      {
         id: "fairplay",
         name: "Fair Play Dance Camp",
         city: "Kraków",
         country: "Poland",
         region: "Europe",
-        season: "Jul / Aug",
+        season: "Aug 1–8, 2027",
         duration: "7–10 days",
         format: "Residential Camp",
         styles: ["Hip Hop", "House", "Afro", "Dancehall", "Commercial"],
-        summary: "Europe's largest campus-based educational dance festival at AWF Kraków—workshops, lectures, night jams, and housing all in one spot.",
-        url: "https://www.fairplaydancecamp.com/"
+        summary: "Europe's largest campus-based educational hip hop & street dance festival at AWF Kraków—workshops, lectures, night jams, and housing in one spot.",
+        ig: "https://www.instagram.com/fairplaydancecamp/",
+        igHandle: "@fairplaydancecamp",
+        url: "https://dance-radar.eu/camps/fair-play-camp-2026"
       },
       {
         id: "sdk",
@@ -584,11 +574,13 @@
         city: "Jedovnice",
         country: "Czech Republic",
         region: "Europe",
-        season: "July",
+        season: "Jul 3–5, 2027",
         duration: "3–7 days",
         format: "Battles & Jams",
         styles: ["Hip Hop", "House", "Locking", "Krump", "Breaking", "Afro"],
         summary: "Legendary outdoor street dance kemp built around mentoring challenges, crew & 1v1 world battles, live music, and late-night sessions.",
+        ig: "https://www.instagram.com/sdkeurope_official/",
+        igHandle: "@sdkeurope_official",
         url: "https://www.sdkeurope.com/"
       },
       {
@@ -597,12 +589,29 @@
         city: "Amsterdam",
         country: "Netherlands",
         region: "Europe",
-        season: "August (+ Feb Weekender)",
+        season: "Feb 5–7 & Aug 24–30, 2027",
         duration: "7 days",
         format: "Battles & Jams",
         styles: ["Hip Hop", "House", "Locking", "Popping"],
         summary: "Iconic Amsterdam hip hop festival combining next-level 1v1 battles at Paradiso, club nights, theatre shows, and workshops.",
+        ig: "https://www.instagram.com/summerdanceforever/",
+        igHandle: "@summerdanceforever",
         url: "https://www.summerdanceforever.com/"
+      },
+      {
+        id: "justedebout",
+        name: "Juste Debout",
+        city: "Paris (+ World Tour)",
+        country: "France",
+        region: "Europe",
+        season: "Mar 13–14, 2027 (Finals)",
+        duration: "Tour + Bootcamp",
+        format: "Battles & Jams",
+        styles: ["Hip Hop", "House", "Popping", "Locking", "Afro"],
+        summary: "Global benchmark for standing street dance battles returning to Paris in March 2027, plus international prelims and Brazil Bootcamp.",
+        ig: "https://www.instagram.com/justedebout_officiel/",
+        igHandle: "@justedebout_officiel",
+        url: "https://www.instagram.com/justedebout_officiel/"
       },
       {
         id: "hdi",
@@ -610,51 +619,74 @@
         city: "Manchester / London",
         country: "United Kingdom",
         region: "Europe",
-        season: "Summer & Seasonal",
+        season: "Seasonal 2026/2027",
         duration: "4–7 days",
         format: "Residential Camp",
         styles: ["Hip Hop", "Choreography", "Commercial"],
         summary: "The UK's residential hip hop training camp focused on close-knit choreographer mentorship, confidence, and stage performance. Also hosts editions in Australia & Israel.",
+        ig: "https://www.instagram.com/hdidancecamp/",
+        igHandle: "@hdidancecamp",
         url: "https://hdidancecamp.com/"
       },
       {
-        id: "justedebout",
-        name: "Juste Debout",
-        city: "Paris",
+        id: "ambassadeur",
+        name: "Ambassadeur Dance Camp",
+        city: "Le Jura",
         country: "France",
         region: "Europe",
-        season: "Spring + Year-round School",
-        duration: "Weekend / Intensive",
-        format: "Battles & Jams",
-        styles: ["Hip Hop", "House", "Popping", "Locking"],
-        summary: "Global benchmark for standing street dance battles (Hip Hop, House, Popping, Locking) paired with Paris training programs.",
-        url: "https://www.juste-debout.com/"
+        season: "2027 Edition",
+        duration: "Multi-day",
+        format: "Residential Camp",
+        styles: ["Hip Hop", "House", "Waacking"],
+        summary: "International street dance camp in the French Jura mountains focused on Hip Hop, House, and Waacking.",
+        ig: "https://www.instagram.com/ambassadeur.dance.camp/",
+        igHandle: "@ambassadeur.dance.camp",
+        url: "https://www.instagram.com/ambassadeur.dance.camp/"
       },
       {
-        id: "different-styles",
-        name: "Different Styles Summer Camp",
-        city: "Ranum",
-        country: "Denmark",
+        id: "freestylelab",
+        name: "Freestyle Lab Summer Camps",
+        city: "Belgium",
+        country: "Belgium",
         region: "Europe",
-        season: "Jul – Aug",
-        duration: "9 days",
+        season: "Summer 2027",
+        duration: "Multi-day",
         format: "Residential Camp",
-        styles: ["Hip Hop", "Street", "Choreography"],
-        summary: "Scandinavian residential summer camp in northern Denmark bringing international street and choreo teachers together.",
+        styles: ["Hip Hop", "Street"],
+        summary: "Belgian hip hop freestyle summer camp focused on foundational groove, cyphers, and freestyle training.",
+        ig: "https://www.instagram.com/freestyle.lab/",
+        igHandle: "@freestyle.lab",
+        url: "https://www.instagram.com/freestyle.lab/"
+      },
+      {
+        id: "ripple",
+        name: "Ripple Rise Summer Camp",
+        city: "Tallinn",
+        country: "Estonia",
+        region: "Europe",
+        season: "Jul 3–5, 2027",
+        duration: "3 days",
+        format: "Choreo Intensive",
+        styles: ["Hip Hop", "Choreography", "Street"],
+        summary: "Baltic summer street dance camp in Tallinn featuring international guest choreographers and workshops.",
+        ig: "https://www.instagram.com/rippledancecamp/",
+        igHandle: "@rippledancecamp",
         url: "https://dance-radar.eu/camps"
       },
       {
-        id: "monsters",
-        name: "Monsters Dance",
-        city: "Multiple US Cities",
-        country: "USA",
-        region: "North America",
-        season: "Year-round + Summer Finale",
-        duration: "3–5 days",
-        format: "Choreo Intensive",
-        styles: ["Hip Hop", "Choreography", "Commercial", "Breaking"],
-        summary: "Major North American touring hip hop convention and summer showcase connecting studio dancers with industry choreographers.",
-        url: "https://www.monstersdance.com/"
+        id: "growup",
+        name: "Street Fest Grow-Up (G-U Camp)",
+        city: "Russia",
+        country: "Russia",
+        region: "Europe",
+        season: "Jan 7–10 & Jul 2–10, 2027",
+        duration: "4–9 days",
+        format: "Battles & Jams",
+        styles: ["Hip Hop", "Breaking", "Popping", "Choreography"],
+        summary: "Winter intensive and summer street dance camp with battles, showcases, and workshops.",
+        ig: "https://www.instagram.com/growupfest/",
+        igHandle: "@growupfest",
+        url: "https://www.instagram.com/growupfest/"
       },
       {
         id: "ml",
@@ -666,34 +698,25 @@
         duration: "Intensives",
         format: "Choreo Intensive",
         styles: ["Hip Hop", "Choreography", "Street"],
-        summary: "North Hollywood training hub known globally for LA-style hip hop choreography, guest intensives, and high-level filmed classes.",
-        url: "https://www.themovementlifestyle.com/"
+        summary: "North Hollywood training hub known globally for LA-style hip hop choreography, guest intensives, and filmed classes.",
+        ig: "https://www.instagram.com/movement.lifestyle/",
+        igHandle: "@movement.lifestyle",
+        url: "https://www.instagram.com/movement.lifestyle/"
       },
       {
-        id: "streetstylelab",
-        name: "Street Style Lab",
-        city: "New York City",
+        id: "monsters",
+        name: "Monsters Dance",
+        city: "Multiple US Cities",
         country: "USA",
         region: "North America",
-        season: "Summer",
-        duration: "1–2 weeks",
+        season: "2026/2027 Tour",
+        duration: "3–5 days",
         format: "Choreo Intensive",
-        styles: ["Hip Hop", "House", "Popping", "Locking", "Breaking"],
-        summary: "NYC cultural-exchange intensive rooted in the origins, history, and freestyle foundations of East Coast street dance.",
-        url: "https://rennieharrisamericanstreetdancearchive.org/street-dance-global/"
-      },
-      {
-        id: "asiadancecamp",
-        name: "Asia Dance Camp",
-        city: "Tokyo / Osaka",
-        country: "Japan",
-        region: "Asia",
-        season: "Summer",
-        duration: "Multi-day",
-        format: "Choreo Intensive",
-        styles: ["Hip Hop", "Choreography", "Popping", "Locking"],
-        summary: "Asia-Pacific street dance camp connecting Japanese and international guest choreographers through intensive workshops.",
-        url: "https://www.summerdanceforever.com/info/what-we-do"
+        styles: ["Hip Hop", "Choreography", "Commercial", "Breaking"],
+        summary: "Major North American touring hip hop convention and summer finale connecting dancers with industry choreographers.",
+        ig: "https://www.instagram.com/monstersdance/",
+        igHandle: "@monstersdance",
+        url: "https://www.instagram.com/monstersdance/"
       },
       {
         id: "hdi-au",
@@ -706,12 +729,14 @@
         format: "Residential Camp",
         styles: ["Hip Hop", "Choreography", "Commercial"],
         summary: "Australian edition of HDI bringing international hip hop choreographers together for multi-day residential training.",
+        ig: "https://www.instagram.com/hdidancecamp/",
+        igHandle: "@hdidancecamp",
         url: "https://hdidancecamp.com/"
       }
     ];
 
-    const ALL_STYLES = ["All", "Hip Hop", "Choreography", "House", "Popping", "Locking", "Breaking", "Krump", "Afro", "Commercial"];
-    const REGIONS = ["Europe", "North America", "Asia", "Oceania"];
+    const ALL_STYLES = ["All", "Hip Hop", "Choreography", "House", "Popping", "Locking", "Breaking", "Krump", "Afro", "Waacking", "Commercial"];
+    const REGIONS = ["Europe", "North America", "Oceania"];
 
     const state = {
       query: "",
@@ -798,6 +823,8 @@
       $("modalFormat").textContent = camp.format;
       $("modalRegion").textContent = camp.region;
       $("modalTags").innerHTML = camp.styles.map((s) => `<span class="tag">${s}</span>`).join("");
+      $("modalIgLink").href = camp.ig;
+      $("modalIgLink").textContent = `Instagram (${camp.igHandle}) ↗`;
       $("modalLink").href = camp.url;
 
       const updateModalSave = () => {
@@ -846,7 +873,7 @@
               ${c.styles.map((s) => `<span class="tag">${s}</span>`).join("")}
             </div>
             <div class="card-foot">
-              <span>${c.season} · ${c.duration}</span>
+              <a href="${c.ig}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">${c.igHandle} ↗</a>
               <button type="button" class="inspect-btn" data-open="${c.id}">Details →</button>
             </div>
           </article>
